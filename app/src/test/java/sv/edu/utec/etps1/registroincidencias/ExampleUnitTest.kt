@@ -1,8 +1,7 @@
 package sv.edu.utec.etps1.registroincidencias
 
+import org.junit.Assert.assertEquals
 import org.junit.Test
-
-import org.junit.Assert.*
 
 /**
  * Example local unit test, which will execute on the development machine (host).
