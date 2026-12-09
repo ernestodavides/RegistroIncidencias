@@ -40,8 +40,8 @@ class IncidenciaViewModel(private val repository: IncidenciaRepository) : ViewMo
         prioridad = valor
     }
 
-    fun guardarIncidencia() {
-        if (titulo.isBlank() || descripcion.isBlank()) return
+    fun guardarIncidencia() : Boolean {
+        if (titulo.isBlank() || descripcion.isBlank()) return false
         viewModelScope.launch {
             repository.guardar(
                 Incidencia(
@@ -52,6 +52,7 @@ class IncidenciaViewModel(private val repository: IncidenciaRepository) : ViewMo
             )
             limpiarFormulario()
         }
+        return true
     }
 
     fun eliminarIncidencia(incidencia: Incidencia) {
@@ -66,8 +67,8 @@ class IncidenciaViewModel(private val repository: IncidenciaRepository) : ViewMo
         prioridad = incidencia.prioridad
     }
 
-    fun actualizarIncidencia(incidencia: Incidencia) {
-        if (titulo.isBlank() || descripcion.isBlank()) return
+    fun actualizarIncidencia(incidencia: Incidencia) : Boolean {
+        if (titulo.isBlank() || descripcion.isBlank()) return false
         viewModelScope.launch {
             repository.actualizar(
                 incidencia.copy(
@@ -78,6 +79,7 @@ class IncidenciaViewModel(private val repository: IncidenciaRepository) : ViewMo
             )
             limpiarFormulario()
         }
+        return true
     }
 
     fun limpiarFormulario() {

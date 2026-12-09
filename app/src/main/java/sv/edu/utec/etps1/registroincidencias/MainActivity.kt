@@ -224,12 +224,18 @@ fun ListaScreen(repository: IncidenciaRepository, onNavigateToDetail: (Int) -> U
             Button(
                 onClick = {
                     if (incidenciaEnEdicion != null) {
-                        vm.actualizarIncidencia(incidenciaEnEdicion!!)
-                        mensaje = "Incidencia actualizada"
-                        incidenciaEnEdicion = null
+                        if (!vm.actualizarIncidencia(incidenciaEnEdicion!!)) {
+                            mensaje = "Los campos son requeridos"
+                        } else {
+                            mensaje = "Incidencia actualizada"
+                            incidenciaEnEdicion = null
+                        }
                     } else {
-                        vm.guardarIncidencia()
-                        mensaje = "Incidencia guardada"
+                        if (!vm.guardarIncidencia()) {
+                            mensaje = "Los campos son requeridos"
+                        } else {
+                            mensaje = "Incidencia guardada"
+                        }
                     }
                 },
                 modifier = Modifier.weight(1f)
